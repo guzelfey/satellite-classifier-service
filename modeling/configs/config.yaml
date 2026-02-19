@@ -1,0 +1,29 @@
+seed: 42
+
+logger:
+  use_clearml: true
+  project_name: "Planet-Amazon"
+  task_name: "ResNet-Training"
+
+paths:
+  output_dir: "models"
+  best_checkpoint: "${paths.output_dir}/best_model.ckpt"
+  onnx_path: "${paths.output_dir}/model.onnx"
+
+datamodule:
+  data_dir: "data/train-jpg"
+  csv_path: "data/train_classes.csv"
+  batch_size: 32
+  num_workers: 4
+  img_size: 128
+  test_size: 0.2
+  seed: ${seed}
+
+model:
+  name: "resnet18"
+  num_classes: 17
+  lr: 0.001
+
+train:
+  epochs: 10
+  patience: 5

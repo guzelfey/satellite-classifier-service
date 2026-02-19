@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+onnxruntime
+numpy
+opencv-python-headless
+dvc-s3
+pytest
+httpx
+pillow
+wemake-python-styleguide
